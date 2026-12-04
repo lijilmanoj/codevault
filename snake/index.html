@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <h1>Snake</h1>
+
+    <section class="scoreboard" aria-label="Game statistics">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Best</span>
+        <strong id="best-score">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Speed</span>
+        <strong id="speed">1</strong>
+      </div>
+    </section>
+
+    <div class="game-layout">
+      <div
+        id="grid"
+        class="grid"
+        role="application"
+        aria-label="20 by 20 Snake game grid"
+      ></div>
+
+      <aside class="instructions" aria-label="How to play">
+        <p>Use the arrow keys to move.</p>
+        <p>Eat the <span class="food-example" aria-hidden="true"></span> food.</p>
+        <p>Every 3 points, the speed increases.</p>
+      </aside>
+    </div>
+
+    <div id="status" class="status" aria-live="polite">Press an arrow key to start</div>
+
+    <button id="restart" class="restart-button" type="button" hidden>
+      Restart Game
+    </button>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
