@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>PDF to Word Converter</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">PDF</div>
+        <p class="eyebrow">Private, on-device conversion</p>
+        <h1>PDF to Word</h1>
+        <p class="intro">Convert a PDF into an editable Word document. Your files stay on this computer.</p>
+      </header>
+
+      <section id="support-warning" class="notice notice-error" role="alert" hidden>
+        This app needs a current desktop version of Microsoft Edge or Google Chrome to select local files and folders.
+      </section>
+
+      <section id="conversion-panel" class="panel" aria-labelledby="steps-heading">
+        <h2 id="steps-heading">Choose your files</h2>
+        <div class="selection-grid">
+          <div class="selection-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>PDF file</h3>
+              <p id="file-description" class="selection-description">Choose the PDF you want to convert.</p>
+              <button id="choose-file" class="button button-secondary" type="button">Choose PDF</button>
+            </div>
+          </div>
+          <div class="selection-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Destination folder</h3>
+              <p id="folder-description" class="selection-description">Choose where the Word document will be saved.</p>
+              <button id="choose-folder" class="button button-secondary" type="button">Choose folder</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-note">
+          <span class="lock-icon" aria-hidden="true">i</span>
+          <p>Your original PDF will stay unchanged. Temporary working files are removed after conversion.</p>
+        </div>
+
+        <button id="convert-button" class="button button-primary" type="button" disabled>
+          Convert to Word
+        </button>
+        <p class="file-limit">PDFs up to 100 MB. Scanned PDFs are not supported; page layout and images may not be preserved.</p>
+      </section>
+
+      <section id="status-panel" class="status-panel" aria-live="polite" aria-atomic="true" hidden>
+        <div id="progress-state" class="status-content" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <div>
+            <h2>Converting your PDF</h2>
+            <p>This may take a little while. Keep this page open.</p>
+          </div>
+        </div>
+        <div id="error-state" class="status-content status-error" role="alert" hidden>
+          <span class="status-icon" aria-hidden="true">!</span>
+          <div>
+            <h2>Conversion didn't finish</h2>
+            <p id="error-message"></p>
+          </div>
+        </div>
+        <div id="success-state" class="status-content status-success" hidden>
+          <span class="status-icon" aria-hidden="true">OK</span>
+          <div>
+            <h2>Your Word document is ready</h2>
+            <p id="success-message"></p>
+            <div class="success-actions">
+              <button id="another-button" class="button button-primary" type="button">Convert another</button>
+              <button id="finish-button" class="button button-secondary" type="button">Finish</button>
+            </div>
+          </div>
+        </div>
+        <div id="finished-state" class="status-content" hidden>
+          <span class="status-icon" aria-hidden="true">OK</span>
+          <div>
+            <h2>All done</h2>
+            <p>You can close this tab. Your Word document is saved in the selected folder.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Runs locally on your computer. No files are uploaded to the internet.</p>
+      </footer>
+    </main>
+  </body>
+</html>
