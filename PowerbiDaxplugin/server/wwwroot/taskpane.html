@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power BI Model Metadata</title>
+  <link rel="stylesheet" href="/taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script type="module" src="/taskpane.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Power BI model metadata</h1>
+      <p>Prepare changes in Excel and apply them to an open Power BI Desktop model.</p>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Target model</h2>
+        <button id="refresh-models" class="secondary" type="button">Refresh</button>
+      </div>
+      <label for="model-select">Registered Power BI Desktop models</label>
+      <select id="model-select">
+        <option value="">No model registered</option>
+      </select>
+      <p class="hint">Open the report in Power BI Desktop and click <strong>CodeVault Excel Metadata</strong> under External Tools to add it here.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Import from Excel</h2>
+        <button id="import-selection" class="secondary" type="button">Import selection</button>
+      </div>
+      <p class="hint">Select a rectangular range with headers in the first row. The selected values are embedded as text in a calculated table expression and stay on this computer.</p>
+      <label for="import-table-name">Power BI table name</label>
+      <input id="import-table-name" maxlength="128" placeholder="ExcelImport">
+      <p id="import-status" class="hint" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Model changes</h2>
+      <p class="hint">Add calculated tables, calculated columns, measures, or relationships. Existing source columns are read-only. Hierarchies, roles, and perspectives are not supported yet.</p>
+
+      <details open>
+        <summary>Table (DAX calculated table)</summary>
+        <label for="table-name">Name</label>
+        <input id="table-name" maxlength="128">
+        <label for="table-expression">DAX expression</label>
+        <textarea id="table-expression" rows="3" placeholder="DATATABLE(...)"></textarea>
+        <label for="table-description">Description</label>
+        <input id="table-description">
+        <button id="add-table" type="button">Add table change</button>
+      </details>
+
+      <details>
+        <summary>Calculated column</summary>
+        <label for="column-table">Table name</label>
+        <input id="column-table">
+        <label for="column-name">Column name</label>
+        <input id="column-name">
+        <label for="column-expression">DAX expression</label>
+        <textarea id="column-expression" rows="2" placeholder="=[Quantity] * [Unit Price]"></textarea>
+        <label for="column-type">Data type</label>
+        <select id="column-type">
+          <option>String</option>
+          <option>Int64</option>
+          <option>Double</option>
+          <option>Decimal</option>
+          <option>Boolean</option>
+          <option>DateTime</option>
+        </select>
+        <label for="column-description">Description</label>
+        <input id="column-description">
+        <label for="column-format">Format string</label>
+        <input id="column-format">
+        <label for="column-folder">Display folder</label>
+        <input id="column-folder">
+        <label class="inline"><input id="column-hidden" type="checkbox"> Hide column</label>
+        <button id="add-column" type="button">Add column change</button>
+      </details>
+
+      <details>
+        <summary>Measure</summary>
+        <label for="measure-table">Table name</label>
+        <input id="measure-table">
+        <label for="measure-name">Measure name</label>
+        <input id="measure-name">
+        <label for="measure-expression">DAX expression</label>
+        <textarea id="measure-expression" rows="2" placeholder="SUM('Sales'[Amount])"></textarea>
+        <label for="measure-description">Description</label>
+        <input id="measure-description">
+        <label for="measure-format">Format string</label>
+        <input id="measure-format" placeholder="#,##0.00">
+        <label for="measure-folder">Display folder</label>
+        <input id="measure-folder">
+        <label class="inline"><input id="measure-hidden" type="checkbox"> Hide measure</label>
+        <button id="add-measure" type="button">Add measure change</button>
+      </details>
+
+      <details>
+        <summary>Relationship</summary>
+        <label for="relationship-name">Name</label>
+        <input id="relationship-name">
+        <div class="two-column">
+          <div>
+            <label for="from-table">From table</label>
+            <input id="from-table">
+          </div>
+          <div>
+            <label for="from-column">From column</label>
+            <input id="from-column">
+          </div>
+          <div>
+            <label for="to-table">To table</label>
+            <input id="to-table">
+          </div>
+          <div>
+            <label for="to-column">To column</label>
+            <input id="to-column">
+          </div>
+        </div>
+        <div class="two-column">
+          <div>
+            <label for="from-cardinality">From cardinality</label>
+            <select id="from-cardinality"><option>Many</option><option>One</option></select>
+          </div>
+          <div>
+            <label for="to-cardinality">To cardinality</label>
+            <select id="to-cardinality"><option>One</option><option>Many</option></select>
+          </div>
+        </div>
+        <label class="inline"><input id="relationship-active" type="checkbox" checked> Active relationship</label>
+        <p class="hint">Relationships use one-way filter direction.</p>
+        <button id="add-relationship" type="button">Add relationship change</button>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Change summary</h2>
+        <button id="clear-changes" class="secondary" type="button">Clear</button>
+      </div>
+      <ul id="change-list" class="change-list"></ul>
+      <div class="actions">
+        <button id="validate" class="secondary" type="button">Validate</button>
+        <button id="apply" type="button" disabled>Apply to live model</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <p>Changes affect the live model only. Save the PBIX in Power BI Desktop. This add-in does not save the PBIX.</p>
+    </footer>
+  </main>
+</body>
+</html>

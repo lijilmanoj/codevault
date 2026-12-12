@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "name": "CodeVault Excel Metadata",
+  "description": "Register the open Power BI Desktop model with the Excel metadata add-in.",
+  "path": "__PLUGIN_EXECUTABLE__",
+  "arguments": "--register-model \"%server%\" \"%database%\"",
+  "iconData": "image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAR0lEQVR4nGPgz9n7fyAxw6gDRh0w7ByADkYdMOqA4esAXBaNOmDUAcPPAaRaNOqAUQeMOoDqDqA1xukAaoOhFwKjDhgxDgAAsUMUB8ZmjWsAAAAASUVORK5CYII="
+}
