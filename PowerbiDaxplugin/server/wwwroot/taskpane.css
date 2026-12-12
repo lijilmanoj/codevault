@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #242424;
+  background: #f7f7f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 14px;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+p {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+.panel {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.section-heading,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 8px;
+  border: 1px solid #8a8a8a;
+  border-radius: 3px;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+  font-family: Consolas, monospace;
+}
+
+button {
+  min-height: 34px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid #0f6cbd;
+  border-radius: 3px;
+  color: #fff;
+  background: #0f6cbd;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #115ea3;
+}
+
+button:disabled {
+  border-color: #c8c8c8;
+  color: #696969;
+  background: #e6e6e6;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  color: #242424;
+  border-color: #8a8a8a;
+  background: #fff;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+details {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hint,
+footer {
+  color: #555;
+  font-size: 12px;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+}
+
+.change-list {
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.change-list:empty {
+  display: none;
+}
+
+#status,
+#import-status {
+  white-space: pre-wrap;
+}
+
+#status.error,
+#import-status.error {
+  color: #a4262c;
+}
+
+#status.success {
+  color: #107c10;
+}
+
+footer {
+  padding: 4px;
+}
+
+@media (max-width: 480px) {
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+}
